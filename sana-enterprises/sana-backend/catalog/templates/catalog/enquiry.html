@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Enquiry | Sana Enterprises</title>
+</head>
+<body style="font-family: Arial; padding: 30px;">
+    <h1 style="color: #ff7628;">Customer Enquiry</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit"
+                style="background: #ff7628; padding: 12px;">
+            Submit Enquiry
+        </button>
+    </form>
+
+    <p><a href="{% url 'home' %}">Back to Home</a></p>
+</body>
+</html>
