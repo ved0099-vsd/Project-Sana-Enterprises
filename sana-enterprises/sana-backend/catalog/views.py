@@ -55,6 +55,7 @@ def enquiry(request):
             )
 
             return redirect("thanks")
+    
     else:
         form = EnquiryForm()
 
@@ -63,3 +64,5 @@ def enquiry(request):
 
 def thanks(request):
     return render(request, "catalog/thanks.html")
+
+
