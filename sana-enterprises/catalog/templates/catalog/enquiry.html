@@ -1,0 +1,7 @@
+{% extends "catalog/base.html" %}
+{% block content %}<section class="section narrow">
+<h1>Customer enquiry</h1><p>Send a message or choose Quote request for an estimate.</p>
+<form method="post" class="panel">{% csrf_token %}{{ form.as_p }}
+<button class="btn" type="submit">Submit enquiry</button></form>
+<a href="{% url 'home' %}">Back to home</a></section>{% endblock %}
+
