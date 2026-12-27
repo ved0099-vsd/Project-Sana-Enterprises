@@ -1,0 +1,29 @@
+{% extends "catalog/base.html" %}
+{% block content %}<section class="section"><h1>Business dashboard</h1>
+<div class="grid"><article class="card"><h2>{{ enquiry_count }}</h2>All enquiries</article>
+<article class="card"><h2>{{ new_count }}</h2>New enquiries</article></div>
+<p><a class="btn" href="{% url 'export_enquiries' %}">Download enquiries (CSV)</a>
+<a class="btn" href="/admin/">Manage in Admin</a></p>
+<h2>Monthly sales</h2><div class="panel"><table><thead><tr><th>Month</th><th>Units</th><th>Revenue</th></tr></thead>
+<tbody>{% for row in months %}<tr><td>{{ row.month|date:"F Y" }}</td><td>{{ row.units }}</td><td>₹{{ row.revenue }}</td></tr>
+{% empty %}<tr><td colspan="3">No sales recorded.</td></tr>{% endfor %}</tbody></table></div>
+<h2>Inventory</h2><div class="panel">{% for product in products %}<p>{{ product.name }} · {{ product.stock }} available</p>{% empty %}<p>No products.</p>{% endfor %}</div>
+</section><h2>Monthly sales chart</h2>
+<div class="panel chart">{% for row in months %}
+<div class="chart-row"><span>{{ row.month|date:"M Y" }}</span>
+<div class="bar-track"><div class="bar" data-units="{{ row.units }}"></div></div>
+<span>{{ row.units }} units</span></div>{% empty %}<p>No sales recorded.</p>{% endfor %}</div>
+<h2>Low stock</h2><div class="panel">{% for p in low_stock %}<p>{{ p.name }} · {{ p.stock }} left</p>{% empty %}<p>No low-stock products.</p>{% endfor %}</div>
+<h2>Customer history</h2><form method="get" class="panel">
+<label>Phone number <input name="phone" value="{{ phone_query }}"></label><button class="btn">Find</button></form>
+{% for e in history %}<p>{{ e.created_at }} · {{ e.name }} · {{ e.message }}</p>{% endfor %}
+<h2>Follow-ups</h2><div class="panel">{% for e in followups %}<p>{{ e.follow_up }} · {{ e.name }} · {{ e.phone }}</p>{% empty %}<p>No pending follow-ups.</p>{% endfor %}</div>
+<h2>Recent enquiries and quotes</h2><div class="panel">
+{% for e in enquiries %}<p>{{ e.name }} · {{ e.phone }} · {{ e.get_status_display }}
+<a class="btn" href="{% url 'quote_pdf' e.pk %}">Download quote PDF</a></p>{% empty %}<p>No enquiries.</p>{% endfor %}</div>
+<h2>Sales records</h2><div class="panel">{% for sale in sales %}
+<p>{{ sale.date }} · {{ sale.product }} · ₹{{ sale.total }}
+<a class="btn" href="{% url 'invoice_pdf' sale.pk %}">Download sales PDF</a></p>
+{% empty %}<p>No sales.</p>{% endfor %}</div>
+{% endblock %}
+
