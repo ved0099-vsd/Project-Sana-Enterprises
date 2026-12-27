@@ -1,0 +1,6 @@
+{% extends "catalog/base.html" %}
+{% block content %}<section class="section narrow"><h1>Leave a review</h1>
+<p>Reviews appear after approval.</p>
+<form method="post" class="panel">{% csrf_token %}{{ form.as_p }}
+<button class="btn">Submit review</button></form></section>{% endblock %}
+
