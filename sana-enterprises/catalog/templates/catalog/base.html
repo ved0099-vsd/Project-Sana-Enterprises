@@ -1,0 +1,31 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="{% static 'catalog/logo.png' %}">
+<title>{% block title %}Sana Enterprises | Your Third Eye{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'catalog/site.css' %}">
+<script src="{% static 'catalog/site.js' %}" defer></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="{% url 'home' %}"><img src="{% static 'catalog/logo.png' %}" alt=""> <span>Sana Enterprises<small>Your Third Eye</small></span></a>
+<nav aria-label="Main navigation">
+<a href="{% url 'home' %}#products"><span data-i18n="products">Products</span></a>
+<a href="{% url 'home' %}#projects"><span data-i18n="projects">Projects</span></a>
+<a href="{% url 'home' %}#reviews"><span data-i18n="reviews">Reviews</span></a>
+<a class="btn" href="{% url 'enquiry' %}"><span data-i18n="enquire">Enquire</span></a>
+<button id="theme" type="button" class="btn">Theme</button><select id="language" aria-label="Interface language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option></select></nav>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer><strong>Sana Enterprises</strong><p>Pune, Maharashtra</p>
+<a href="tel:+919923324850">Call 99233 24850</a> ·
+<a href="https://wa.me/919923324850">WhatsApp</a> ·
+<a href="mailto:sanaenterprise28@gmail.com">Email</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Pune%2C%20Maharashtra">Pune on Maps</a></footer>
+<a class="floating-wa" href="https://wa.me/919923324850" aria-label="Contact on WhatsApp">WhatsApp ↗</a>
+</body></html>
+
+
+
