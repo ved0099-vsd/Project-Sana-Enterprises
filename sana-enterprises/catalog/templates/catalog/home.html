@@ -1,0 +1,71 @@
+{% extends "catalog/base.html" %}
+{% load static %}
+{% block content %}
+<section class="hero">
+<div class="hero-inner">
+<img class="hero-mark" src="{% static 'catalog/logo.png' %}" alt="">
+<p class="eyebrow">PUNE · CCTV BUSINESS</p>
+<h1>Your Third <span>Eye.</span></h1>
+<p>Explore CCTV products for your home and business.</p>
+<a class="btn" href="#products"><span data-i18n="explore">Explore products</span></a>
+<a class="btn outline" href="{% url 'enquiry' %}?kind=quote"><span data-i18n="quote">Request a quote</span></a>
+</div>
+</section>
+{% if featured %}
+<section class="section alternate">
+<div class="section-head"><h2>Featured products</h2>
+<div><button class="btn" type="button" data-slide="-1" data-track="featured-track" aria-label="Previous products">←</button>
+<button class="btn" type="button" data-slide="1" data-track="featured-track" aria-label="Next products">→</button></div></div>
+<div class="carousel" id="featured-track">
+{% for product in featured %}
+<article class="card slide-card">
+{% if product.image %}<img class="photo" src="{{ product.image.url }}" alt="{{ product.name }}">{% endif %}
+<p class="tag">Featured</p><h3>{{ product.name }}</h3>
+<p>{% if product.final_price != None %}₹{{ product.final_price }}{% else %}Contact for price{% endif %}</p>
+<a class="btn" href="{% url 'product_detail' product.pk %}">View product</a>
+</article>{% endfor %}
+</div></section>{% endif %}
+<section id="products" class="section">
+<h2 data-i18n="catalog">Product catalogue</h2>
+<form method="get" action="{% url 'home' %}#products" class="filters">
+<label>Search <input name="q" type="search" value="{{ query }}" placeholder="Product name"></label>
+<label>Category <select name="category"><option value="">All categories</option>
+{% for category in categories %}<option value="{{ category }}" {% if category == selected_category %}selected{% endif %}>{{ category }}</option>{% endfor %}
+</select></label><label>Sort <select name="sort">
+<option value="name" {% if sort == 'name' %}selected{% endif %}>Name</option>
+<option value="price" {% if sort == 'price' %}selected{% endif %}>Price low to high</option>
+<option value="-price" {% if sort == '-price' %}selected{% endif %}>Price high to low</option>
+</select></label><button class="btn">Search</button><a href="{% url 'home' %}#products">Clear</a>
+</form>
+<div class="grid">
+{% for product in products %}
+<article class="card reveal">
+{% if product.image %}<img class="photo" src="{{ product.image.url }}" alt="{{ product.name }}">{% endif %}
+<p class="tag">{{ product.category }}
+{% if product.bestseller %} · Bestseller{% endif %}
+{% if product.discount %} · {{ product.discount }}% off{% endif %}</p><h3>{{ product.name }}</h3>
+<p>{{ product.description }}</p>
+<p>{% if product.final_price != None %}₹{{ product.final_price }}{% else %}Contact for price{% endif %}</p>
+<p>{% if product.stock %}In stock · {{ product.stock }} available{% else %}Ask about availability{% endif %}</p>
+<label><input type="checkbox" class="compare" data-name="{{ product.name }}" data-price="{{ product.final_price|default_if_none:'' }}"> Compare</label><a class="btn" href="{% url 'product_detail' product.pk %}">Details</a><a class="btn" href="{% url 'enquiry' %}?kind=quote&amp;product={{ product.pk }}">Request quote</a>
+</article>
+{% empty %}<p>No matching products found.</p>{% endfor %}
+</div></section>
+<section class="section"><h2>Compare and estimate</h2><p>Select products above to compare prices. Enter quantity for an estimate.</p><div id="comparison" class="panel"></div></section><section id="projects" class="section alternate"><h2>Project gallery</h2>
+<div class="grid">{% for project in projects %}
+<article class="card reveal"><img class="photo cover" src="{{ project.image.url }}" alt="{{ project.title }}">
+<h3>{{ project.title }}</h3><p>{{ project.location }}</p><p>{{ project.description }}</p></article>
+{% empty %}<p>Projects coming soon.</p>{% endfor %}</div></section>
+<section id="reviews" class="section"><h2>Customer reviews</h2>
+<div class="section-head"><div>
+<button class="btn" type="button" data-slide="-1" data-track="review-track" aria-label="Previous reviews">←</button>
+<button class="btn" type="button" data-slide="1" data-track="review-track" aria-label="Next reviews">→</button>
+</div></div><div class="carousel" id="review-track">{% for review in reviews %}
+<article class="card slide-card"><p class="tag">{{ review.rating }}/5</p><h3>{{ review.name }}</h3><p>{{ review.comment }}</p></article>
+{% empty %}<p>Be the first to leave a review.</p>{% endfor %}</div>
+<p><a class="btn" href="{% url 'review' %}">Leave a review</a></p></section>
+<section class="section alternate"><h2>About Sana Enterprises</h2><p>We are a CCTV business based in Pune. Contact us to discuss your requirements.</p><h2>Frequently asked questions</h2><details><summary>How do I request a quote?</summary><p>Choose Request quote on a product or use the enquiry form.</p></details><details><summary>How do I contact you?</summary><p>Call 99233 24850 or use WhatsApp below.</p></details></section>{% endblock %}
+
+
+
+
